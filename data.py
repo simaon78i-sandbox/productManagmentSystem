@@ -1,6 +1,5 @@
 import mysql.connector
 from models import ProductUpdate,ProductCreate
-import display_messages
 
 def get_db():
     connection = mysql.connector.connect(
@@ -59,7 +58,6 @@ def get_all_products():
         cursor.execute(sql_quary)
         connection.commit()
         return cursor.fetchall()
-        # display_messages.display_products()
     except Exception as e:
         print(f'Error{e}')
     finally:
