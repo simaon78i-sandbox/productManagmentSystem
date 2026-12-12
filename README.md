@@ -27,7 +27,7 @@ uvicorn server:app --reload
 ### and to use UI for the project i used UI swagger in this url:
 
 ```
-http://127.0.0.1/docs
+http://127.0.0.1:8000/docs
 ```
 
 ### Author: Shimon Ifrach. All rights reserved by MIT Licence
