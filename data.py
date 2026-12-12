@@ -1,5 +1,5 @@
 import mysql.connector
-import models 
+from models import ProductUpdate,ProductCreate
 import display_messages
 
 def get_db():
@@ -36,10 +36,10 @@ def create_table():
     finally:
         connection.close()
 
-def insert_user(user_values:models.Product):
+def insert_user(user_values:ProductCreate):
     sql_quary = """
                 insert into Products(name,description,price,quantity,category)
-                valuse(%s,%s,%s,%s,%s);
+                values(%s,%s,%s,%s,%s);
                 """
     try:
         connection,cursor = get_db()
@@ -48,7 +48,7 @@ def insert_user(user_values:models.Product):
     except Exception as e:
         print(e)
     else:
-        print("use added succesfully")
+        print("product added succesfully")
     finally:
         connection.close()
 
@@ -61,9 +61,60 @@ def get_all_products():
         return cursor.fetchall()
         # display_messages.display_products()
     except Exception as e:
-        print(e)
+        print(f'Error{e}')
     finally:
         connection.close()
 
+def get_product_by_id(user_id:int):
+    sql_quary = "select * from Products where id = %s"
+    connection, cursor = get_db()
+    try:
+        cursor.execute(sql_quary,(user_id,))
+        return cursor.fetchall()
+    except Exception as e:
+        print(f'Error{e}')
+    finally:
+        connection.close()
+
+def update_product(update_data:ProductUpdate):
+    res = get_product_by_id(update_data["id"])
+    id = update_data["id"]
+    del update_data['id'] 
+    if not res:
+        return res
+    sql_quary = "update Products set "
+    for key in update_data.keys():
+        sql_quary+= f"{key} = %s,"
+    sql_quary = sql_quary[:len(sql_quary)-1]
+    sql_quary+=f'where id = %s'
+    connection, cursor = get_db()
+    try:
+        cursor.execute(sql_quary,(tuple(update_data.values())+(id,)))
+        connection.commit() 
+    except Exception as e:
+        print(f'Error{e}')
+    else:
+        print('product updated sucssecfuly')
+        return True
+    finally:
+        connection.close()
+
+def delete_product(product_id: int):
+    res = get_product_by_id(product_id)
+    if not res:
+        return res
+    sql_quary = "delete from Products where id = %s"
+    try:
+        connection,cursor = get_db()
+        cursor.execute(sql_quary,(product_id,))
+        connection.commit()
+    except Exception as e:
+        print(f'Error{e}')
+    else:
+        print("product deleted sucssesfuley")
+        return True
+    finally:
+        connection.close()
+    
 
         
