@@ -11,7 +11,15 @@ git clone https://github.com/simaon78ifrac-del/productManagmentSystem.git
 
 cd productManagmentSystem
 
+py -m venv .venv
+
+.venv/Scripts/Activate.ps1
+
 pip install requirements.txt
+
+docker desktop start
+
+docker run --name sql_container -v /my_database:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=yourPassword -d mysql:8.4
 
 uvicorn server:app --reload
 ```
