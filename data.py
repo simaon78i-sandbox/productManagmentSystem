@@ -1,27 +1,21 @@
-from pydantic import BaseModel
 import mysql.connector
+import models 
+import display_messages
 
-connection = mysql.connector.connect(
+def get_db():
+    connection = mysql.connector.connect(
     host = '127.0.0.1',
     port = '3306',
     user = 'root',
     password = 'simaon78I#',
     database = 'store_db'
     )
-
-cursor = connection.cursor()
-
-class Product(BaseModel):
-    name: str
-    description: str
-    price:float
-    quantity:int
-    category:str
-    
+    cursor = connection.cursor()
+    return connection,cursor
 
 def create_table():
     sql_query = """
-            create table if not exists Products(
+                create table if not exists Products(
                 id int primary key auto_increment,
                 name varchar(100) not null,
                 description varchar(255) not null,
@@ -30,6 +24,7 @@ def create_table():
                 category varchar(50) not null,
                 created_at timestamp default current_timestamp);"""
     try:
+        connection,cursor = get_db()
         cursor.execute(sql_query)
         connection.commit()
     except Exception as e:
@@ -37,9 +32,38 @@ def create_table():
     else:
         print("Table created successfully.")
 
-        
+
     finally:
         connection.close()
 
-create_table()
+def insert_user(user_values:models.Product):
+    sql_quary = """
+                insert into Products(name,description,price,quantity,category)
+                valuse(%s,%s,%s,%s,%s);
+                """
+    try:
+        connection,cursor = get_db()
+        cursor.execute(sql_quary,(user_values.name,user_values.description,user_values.price,user_values.quantity,user_values.category))
+        connection.commit()
+    except Exception as e:
+        print(e)
+    else:
+        print("use added succesfully")
+    finally:
+        connection.close()
+
+def get_all_products():
+    sql_quary = "select * from Products;"
+    connection,cursor = get_db()
+    try:
+        cursor.execute(sql_quary)
+        connection.commit()
+        return cursor.fetchall()
+        # display_messages.display_products()
+    except Exception as e:
+        print(e)
+    finally:
+        connection.close()
+
+
         
