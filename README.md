@@ -19,7 +19,7 @@ pip install requirements.txt
 
 docker desktop start
 
-docker run --name sql_container -v /my_database:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=yourPassword -d mysql:8.4
+docker start sql_container
 
 uvicorn server:app --reload
 ```
