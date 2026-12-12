@@ -21,7 +21,8 @@ docker desktop start
 
 docker start sql_container
 
-uvicorn server:app --reload
+uvicorn server:app --reload --reload-exclude ".venv"
+
 ```
 
 ### and to use UI for the project i used UI swagger in this url:
