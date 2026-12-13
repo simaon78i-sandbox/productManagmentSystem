@@ -6,7 +6,6 @@ def get_db():
     host = '127.0.0.1',
     port = '3306',
     user = 'root',
-    password = 'simaon78I#',
     database = 'store_db'
     )
     cursor = connection.cursor()
@@ -22,8 +21,9 @@ def create_table():
                 quantity int not null,
                 category varchar(50) not null,
                 created_at timestamp default current_timestamp);"""
+    connection,cursor =mysql.connector.connect(host = '127.0.0.1',port = '3306',user = 'root')\
+        ,connection.cursor()
     try:
-        connection,cursor = get_db()
         cursor.execute("create database store_db;")
         cursor.execute("use store_db;")
         cursor.execute(sql_query)
@@ -33,6 +33,7 @@ def create_table():
     else:
         print("Table created successfully.")
     finally:
+        cursor.close()
         connection.close()
 
 def insert_user(user_values:ProductCreate):
@@ -40,9 +41,10 @@ def insert_user(user_values:ProductCreate):
                 insert into Products(name,description,price,quantity,category)
                 values(%s,%s,%s,%s,%s);
                 """
+    connection,cursor = get_db()
     try:
-        connection,cursor = get_db()
-        cursor.execute(sql_quary,(user_values.name,user_values.description,user_values.price,user_values.quantity,user_values.category))
+        cursor.execute(sql_quary,(user_values.name,user_values.description,\
+            user_values.price,user_values.quantity,user_values.category))
         connection.commit()
         return cursor.lastrowid
     except Exception as e:
@@ -50,6 +52,7 @@ def insert_user(user_values:ProductCreate):
     else:
         print("product added succesfully")
     finally:
+        cursor.close()
         connection.close()
 
 def get_all_products():
@@ -62,6 +65,7 @@ def get_all_products():
     except Exception as e:
         print(f'Error{e}')
     finally:
+        cursor.close()
         connection.close()
 
 def get_product_by_id(user_id:int):
@@ -73,6 +77,7 @@ def get_product_by_id(user_id:int):
     except Exception as e:
         print(f'Error{e}')
     finally:
+        cursor.close()
         connection.close()
 
 def update_product(update_data:ProductUpdate):
@@ -96,6 +101,7 @@ def update_product(update_data:ProductUpdate):
         print('product updated sucssecfuly')
         return True
     finally:
+        cursor.close()
         connection.close()
 
 def delete_product(product_id: int):
@@ -103,8 +109,8 @@ def delete_product(product_id: int):
     if not res:
         return res
     sql_quary = "delete from Products where id = %s;"
+    connection,cursor = get_db()
     try:
-        connection,cursor = get_db()
         cursor.execute(sql_quary,(product_id,))
         connection.commit()
     except Exception as e:
@@ -113,6 +119,7 @@ def delete_product(product_id: int):
         print("product deleted sucssesfuley")
         return True
     finally:
+        cursor.close()
         connection.close()
         
 def get_product_by_category(category:str):
@@ -126,6 +133,7 @@ def get_product_by_category(category:str):
     else:
         print("sucsses")
     finally:
+        cursor.close()
         connection.close()
         
 def get_product_by_name(name:str):
@@ -139,6 +147,7 @@ def get_product_by_name(name:str):
     else:
         print("sucsses")
     finally:
+        cursor.close()
         connection.close()   
         
 def out_of_stock():
@@ -152,6 +161,7 @@ def out_of_stock():
     else:
         print("sucsses")
     finally:
+        cursor.close()
         connection.close()
     
 def get_expensive_products():
@@ -165,6 +175,7 @@ def get_expensive_products():
     else:
         print("success")
     finally:
+        cursor.close()
         connection.close()
         
 def get_sorted_by_price():
@@ -178,6 +189,7 @@ def get_sorted_by_price():
     else:
         print('success')
     finally:
+        cursor.close()
         connection.close()
         
 def get_products_amount():
@@ -191,6 +203,7 @@ def get_products_amount():
     else:
         print("success")
     finally:
+        cursor.close()
         connection.close()
         
         
