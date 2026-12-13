@@ -1,26 +1,44 @@
-function start-docker{
-    write-host "=================================="
-    write-host "     starting docker engine.."
-    write-host "=================================="
-    docker desktop start
-}
+write-host "=================================="
+write-host "Cloning the repo....."
+write-host "=================================="
+it clone https://github.com/simaon78ifrac-del/productManagmentSystem.git
 
-function Start-DockerContainer{
-    write-host "=================================="
-    write-host "     runing mysql container       "
-    write-host "=================================="
-    docker run --name sql_container -v /my_database:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=simaon78I# -d mysql:8.4
-}
+write-host "OK✅"
 
-function Invoke-DockerExec{
-    write-host "=================================="
-    write-host "    executing mysql container     "
-    write-host "=================================="
-    docker exec -it sql_container mysql -u root -p
-    
+cd productManagmentSystem
 
-}
+write-host "=================================="
+write-host "Creating Virtual Enviroment....."
+write-host "=================================="
+py -m venv .venv
+.venv/Scripts/Activate.ps1
 
-start-docker
-run-docker-container
+write-host "OK✅"
+
+write-host "=================================="
+write-host "Installing reqiurements....."
+write-host "=================================="
+pip install -r requirements.txt
+
+write-host "OK✅"
+
+write-host "=================================="
+write-host "Starting Docker Engine & Container....."
+write-host "=================================="
+docker desktop start
+docker start sql_container
+write-host "OK✅"
+
+write-host "=================================="
+write-host "Starting the server....."
+write-host "=================================="
+uvicorn server:app --reload
+write-host "OK✅"
+
+
+write-host "=================================="
+write-host "Now to run me use UI Swagger in.."
+write-host "http://127.0.0.1:8000/docs"
+write-host "=================================="
+
 

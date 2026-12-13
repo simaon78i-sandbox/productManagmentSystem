@@ -30,4 +30,12 @@ uvicorn server:app --reload
 http://127.0.0.1:8000/docs
 ```
 
+### If you want a full script to shortcuten your installation and run use:
+
+```
+.\runscript.ps1
+```
+
+### Note! This script is only for Windows users.
+
 ### Author: Shimon Ifrach. All rights reserved by MIT Licence
