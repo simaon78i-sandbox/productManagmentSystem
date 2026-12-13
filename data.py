@@ -30,8 +30,6 @@ def create_table():
         print(f"Error creating table: {e}")
     else:
         print("Table created successfully.")
-
-
     finally:
         connection.close()
 

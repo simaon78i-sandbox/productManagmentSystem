@@ -49,7 +49,7 @@ def get_product_by_id(product_id:int = Path(gt=0)):
 
 @app.post('/products/{id}',status_code=status.HTTP_200_OK)
 def insert_product(product:ProductCreate):
-    return data.insert_user(product)
+    return f"success {data.insert_user(product)}"
     
 
 @app.put('/products/{id}',status_code=status.HTTP_200_OK)
