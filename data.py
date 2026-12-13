@@ -64,7 +64,7 @@ def get_all_products():
         connection.close()
 
 def get_product_by_id(user_id:int):
-    sql_quary = "select * from Products where id = %s"
+    sql_quary = "select * from Products where id = %s;"
     connection, cursor = get_db()
     try:
         cursor.execute(sql_quary,(user_id,))
@@ -84,7 +84,7 @@ def update_product(update_data:ProductUpdate):
     for key in update_data.keys():
         sql_quary+= f"{key} = %s,"
     sql_quary = sql_quary[:len(sql_quary)-1]
-    sql_quary+=f'where id = %s'
+    sql_quary+=f'where id = %s;'
     connection, cursor = get_db()
     try:
         cursor.execute(sql_quary,(tuple(update_data.values())+(id,)))
@@ -101,7 +101,7 @@ def delete_product(product_id: int):
     res = get_product_by_id(product_id)
     if not res:
         return res
-    sql_quary = "delete from Products where id = %s"
+    sql_quary = "delete from Products where id = %s;"
     try:
         connection,cursor = get_db()
         cursor.execute(sql_quary,(product_id,))
