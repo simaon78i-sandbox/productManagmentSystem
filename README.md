@@ -33,6 +33,10 @@ http://127.0.0.1:8000/docs
 ### If you want a full script to shortcuten your installation and run use:
 
 ```
+git clone https://github.com/simaon78ifrac-del/productManagmentSystem.git
+
+cd productManagmentSystem
+
 .\runscript.ps1
 ```
 

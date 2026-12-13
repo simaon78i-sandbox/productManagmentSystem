@@ -1,11 +1,3 @@
-write-host "=================================="
-write-host "Cloning the repo....."
-write-host "=================================="
-it clone https://github.com/simaon78ifrac-del/productManagmentSystem.git
-
-write-host "OK✅"
-
-cd productManagmentSystem
 
 write-host "=================================="
 write-host "Creating Virtual Enviroment....."
