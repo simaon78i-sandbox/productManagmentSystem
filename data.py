@@ -24,6 +24,8 @@ def create_table():
                 created_at timestamp default current_timestamp);"""
     try:
         connection,cursor = get_db()
+        cursor.execute("create database store_db;")
+        cursor.execute("use store_db;")
         cursor.execute(sql_query)
         connection.commit()
     except Exception as e:
@@ -190,3 +192,6 @@ def get_products_amount():
         print("success")
     finally:
         connection.close()
+        
+        
+        

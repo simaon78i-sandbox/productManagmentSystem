@@ -2,7 +2,8 @@ from fastapi import FastAPI,status,HTTPException,Path,Query
 import data
 from models import ProductCreate,ProductUpdate
 
-app = FastAPI()
+
+app = FastAPI(title="Product Management System")
 
 @app.get('/products',status_code=status.HTTP_200_OK)
 def get_all_products():
@@ -65,3 +66,5 @@ def delete_product(product_id:int):
     if not res:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Product not exists!")
     
+if __name__=="__main__":
+    data.create_table()
