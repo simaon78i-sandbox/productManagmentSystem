@@ -18,8 +18,8 @@ write-host "=================================="
 write-host "Starting Docker Engine & Container....."
 write-host "=================================="
 docker desktop start
-docker run --name sql_container -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -p 3306:3306 -d mysql:8.4
-docker start sql_container
+docker run --name sql_contain -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -p 3306:3306 -d mysql:8.4
+docker start sql_contain
 write-host "OK✅"
 
 write-host "=================================="
