@@ -44,6 +44,7 @@ def insert_user(user_values:ProductCreate):
         connection,cursor = get_db()
         cursor.execute(sql_quary,(user_values.name,user_values.description,user_values.price,user_values.quantity,user_values.category))
         connection.commit()
+        return cursor.lastrowid
     except Exception as e:
         print(e)
     else:
@@ -113,6 +114,81 @@ def delete_product(product_id: int):
         return True
     finally:
         connection.close()
-    
-
         
+def get_product_by_category(category:str):
+    connection,cursor = get_db()
+    sql_quary = "select * from Products where category = %s;"
+    try:
+        cursor.execute(sql_quary,(category,))
+        return cursor.fetchone()
+    except Exception as e:
+        print(f'Error{e}')
+    else:
+        print("sucsses")
+    finally:
+        connection.close()
+        
+def get_product_by_name(name:str):
+    sql_quary = "select * from Products where name = %s;"
+    connection,cursor = get_db()
+    try:
+        cursor.execute(sql_quary,(name,))
+        return cursor.fetchone() 
+    except Exception as e:
+        print(f'Error{e}')
+    else:
+        print("sucsses")
+    finally:
+        connection.close()   
+        
+def out_of_stock():
+    connection,cursor = get_db()
+    sql_quary = "select * from Products where quantity = 0"
+    try:
+        cursor.execute(sql_quary)
+        return cursor.fetchall()
+    except Exception as e:
+        print(f"Error:{e}")
+    else:
+        print("sucsses")
+    finally:
+        connection.close()
+    
+def get_expensive_products():
+    sql_quary = "select * from Products where price>1000"
+    connection,cursor = get_db()
+    try:
+        cursor.execute(sql_quary)
+        return cursor.fetchall()
+    except Exception as e:
+        print(f'Error:{e}')
+    else:
+        print("success")
+    finally:
+        connection.close()
+        
+def get_sorted_by_price():
+    sql_quary = "select * from Products order by price;"
+    connection,cursor = get_db()
+    try:
+        cursor.execute(sql_quary)
+        return cursor.fetchall()
+    except Exception as e:
+        print(f'Error:{e}')
+    else:
+        print('success')
+    finally:
+        connection.close()
+        
+def get_products_amount():
+    sql_quary= "select sum(quantity) from Products;"
+    connection,cursor = get_db()
+    try:
+        cursor.execute(sql_quary)
+        return cursor.fetchone()
+    except Exception as e:
+        print(f"Error:{e}")
+    else:
+        print("success")
+    finally:
+        connection.close()
